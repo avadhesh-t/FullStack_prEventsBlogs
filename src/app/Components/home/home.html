@@ -1,0 +1,170 @@
+<!-- Home – PR & Events (Warm Strategy Theme) -->
+
+<a
+  class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4
+         focus:bg-[#1a1a1a] focus:text-[#f5c77a]
+         focus:px-3 focus:py-2 rounded-md"
+  href="#main-hero"
+>
+  Skip to content
+</a>
+
+<main
+  id="main-hero"
+  class="min-h-screen pt-12 px-6
+         bg-gradient-to-b from-[#0f0f0f] via-[#141414] to-[#1a1a1a]"
+>
+  <section class="max-w-6xl mx-auto">
+
+    <!-- HERO GRID -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+
+      <!-- TEXT -->
+      <div>
+        <div class="glass p-8">
+          <h2
+            class="text-3xl md:text-4xl font-extrabold text-[#f8fafc]
+                   [text-shadow:0_2px_10px_rgba(255,193,120,0.18)]"
+          >
+            Building Brands, Creating Experiences.
+          </h2>
+
+          <p class="lead text-slate-300 mt-4 leading-relaxed">
+            At <strong class="text-[#f5c77a]">Optimistic PR &amp; Events</strong>,
+            we craft impactful stories, build meaningful brand relationships,
+            and deliver memorable event experiences.
+          </p>
+
+          <ul class="mt-5 space-y-3 text-slate-300">
+            <li class="flex items-center gap-3">
+              <i class="fa fa-bullhorn text-[#f5c77a]"></i>
+              Award-Winning PR Campaigns
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa fa-calendar-check text-[#f5c77a]"></i>
+              Custom Corporate & Social Events
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa fa-lightbulb text-[#f5c77a]"></i>
+              Data-Driven Brand Strategies
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa fa-users text-[#f5c77a]"></i>
+              Multi-Channel Audience Engagement
+            </li>
+          </ul>
+
+          <div class="mt-6">
+            <a
+              routerLink="/services"
+              class="btn-primary"
+            >
+              Explore Our PR & Events Sectors
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAROUSEL -->
+      <div>
+        <div class="glass p-2">
+          <div
+            class="relative overflow-hidden rounded-md carousel-focus"
+            tabindex="0"
+            role="region"
+            aria-label="Homepage carousel"
+            (mouseenter)="pauseAutoplay()"
+            (mouseleave)="resumeAutoplay()"
+            (focusin)="pauseAutoplay()"
+            (focusout)="resumeAutoplay()"
+          >
+            <div
+              class="flex transition-transform duration-500"
+              [style.transform]="'translateX(-' + activeIndex * 100 + '%)'"
+              role="list"
+            >
+              <figure
+                *ngFor="let slide of slides; let i = index"
+                class="min-w-full"
+                role="listitem"
+              >
+                <img
+                  [src]="slide.image"
+                  [alt]="slide.alt"
+                  class="w-full h-64 object-cover rounded-md"
+                  loading="lazy"
+                />
+                <figcaption class="sr-only">
+                  {{ slide.caption }}
+                </figcaption>
+              </figure>
+            </div>
+
+            <!-- Controls -->
+            <button
+              aria-label="Previous slide"
+              (click)="prev()"
+              class="nav-btn left-2"
+            >
+              &#10094;
+            </button>
+
+            <button
+              aria-label="Next slide"
+              (click)="next()"
+              class="nav-btn right-2"
+            >
+              &#10095;
+            </button>
+
+            <!-- Dots -->
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+              <button
+                *ngFor="let slide of slides; let i = index"
+                (click)="goTo(i)"
+                [class.bg-[#f5c77a]]="i === activeIndex"
+                class="w-2 h-2 rounded-full bg-white/30"
+                [attr.aria-label]="'Go to slide ' + (i + 1)"
+              ></button>
+            </div>
+
+            <!-- SR live region -->
+            <div class="sr-only" aria-live="polite">
+              {{ slides[activeIndex]?.caption }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAIL CARDS -->
+    <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <article
+        *ngFor="let card of cards"
+        class="glass p-5 text-center
+               hover:-translate-y-1
+               hover:shadow-[0_0_26px_rgba(255,193,120,0.12)]
+               transition"
+      >
+        <i class="fa text-[#f5c77a] mb-3" [ngClass]="card.icon"></i>
+        <h3 class="text-[#f8fafc] font-semibold mb-2">
+          {{ card.title }}
+        </h3>
+        <p class="text-slate-300 text-sm mb-3">
+          {{ card.text }}
+        </p>
+        <a
+          routerLink="/services"
+          class="inline-block text-sm
+                 text-[#f5c77a]
+                 border border-[#f5c77a]/30
+                 px-3 py-1 rounded
+                 hover:bg-[#f5c77a]/10"
+        >
+          Learn More
+        </a>
+      </article>
+    </div>
+
+  </section>
+</main>

@@ -1,0 +1,62 @@
+<header>
+  <div class="header-flex">
+    <div class="header-left">
+      <img
+        src="assets/WhatsApp Image 2025-09-16 at 11.50.54 AM.jpeg"
+        alt="Optimistic PR & Events Logo"
+        class="logo"
+        loading="lazy"
+      />
+    </div>
+
+    <nav class="header-nav">
+      <ul [class.show]="menuOpen">
+        <li><a routerLink="/"><i class="fa fa-home"></i> Home</a></li>
+        <li><a routerLink="/about"><i class="fa fa-users"></i> About Us</a></li>
+        <li><a routerLink="/services"><i class="fa fa-briefcase"></i> Services</a></li>
+        <li><a routerLink="/sectors"><i class="fa fa-layer-group"></i> Sectors</a></li>
+        <li>
+          <a routerLink="/careers" class="active">
+            <i class="fa fa-briefcase"></i> Careers
+          </a>
+        </li>
+        <li><a routerLink="/contact"><i class="fa fa-envelope"></i> Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="menu-toggle" (click)="toggleMenu()">
+      <i class="fa fa-bars"></i>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="careers-section">
+    <h2>Careers at Optimistic PR & Events</h2>
+
+    <p>
+      At Optimistic PR & Events, we believe in nurturing talent and creativity.
+      We're always looking for enthusiastic professionals in PR, Media, Event
+      Planning, Design, and Digital Marketing.
+    </p>
+
+    <h3>Open Roles</h3>
+
+    <ul class="roles-list">
+      <li *ngFor="let role of roles">{{ role }}</li>
+    </ul>
+
+    <p>
+      Interested candidates should send a resume and a short cover letter
+      describing relevant experience and portfolio links (if any).
+    </p>
+
+    <p class="apply-text">
+      👉 Send your resume to
+      <a href="mailto:info@optimisticprandevents.in">
+        info@optimisticprandevents.in
+      </a>
+      and be a part of our growing family.
+    </p>
+  </section>
+</main>

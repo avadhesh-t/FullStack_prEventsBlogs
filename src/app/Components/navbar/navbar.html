@@ -1,0 +1,28 @@
+<nav class="glass fixed inset-x-0 top-0 w-full z-50">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <a href="/" class="logo text-white text-lg font-bold">ProjectVarun</a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex md:items-center md:gap-4">
+      <a *ngFor="let item of navItems" [routerLink]="item.link" (click)="closeMenu()" class="text-slate-200 hover:text-white px-3 py-2 rounded-md transition">{{ item.label }}</a>
+    </div>
+
+    <!-- Mobile toggle -->
+    <button class="md:hidden p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-primary" aria-controls="main-navigation" [attr.aria-expanded]="isMenuOpen()" (click)="toggleMenu()" [class.open]="isMenuOpen()">
+      <span class="sr-only">Toggle navigation</span>
+      <span class="hamburger-line block w-6 h-0.5 bg-white mb-1"></span>
+      <span class="hamburger-line block w-6 h-0.5 bg-white mb-1"></span>
+      <span class="hamburger-line block w-6 h-0.5 bg-white"></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="main-navigation" class="md:hidden mt-3 overflow-hidden transition-[max-height] duration-300" [style.maxHeight]="isMenuOpen() ? '500px' : '0px'" [attr.aria-hidden]="!isMenuOpen()">
+    <ul class="flex flex-col gap-2">
+      <li *ngFor="let item of navItems">
+        <a [routerLink]="item.link" (click)="closeMenu()" class="block px-4 py-2 text-slate-200 hover:bg-white/5 rounded-md">{{ item.label }}</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+

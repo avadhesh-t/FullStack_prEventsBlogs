@@ -1,0 +1,178 @@
+<!-- Contact – Let’s Build Something Impactful -->
+
+<main
+  class="contact-main
+         bg-gradient-to-b from-[#0f0f0f] via-[#141414] to-[#1a1a1a]"
+>
+  <section id="contact" class="container">
+
+    <!-- HERO -->
+    <header class="contact-hero">
+      <h1
+        class="text-[#f8fafc]
+               [text-shadow:0_2px_12px_rgba(255,193,120,0.18)]"
+      >
+        {{ pageTitle }}
+      </h1>
+      <p class="intro-text">{{ pageIntro }}</p>
+    </header>
+
+    <!-- GRID -->
+    <div class="contact-grid">
+
+      <!-- FORM -->
+      <section class="contact-card contact-form-container">
+        <h2>Send Us a Message</h2>
+
+        <!-- SUCCESS -->
+        <div class="alert alert-success" *ngIf="submitSuccess()">
+          <i class="fas fa-check-circle"></i>
+          <span>{{ successMessage() }}</span>
+        </div>
+
+        <!-- ERROR -->
+        <div class="alert alert-error" *ngIf="submitError()">
+          <i class="fas fa-exclamation-circle"></i>
+          <span>Something went wrong. Please try again.</span>
+        </div>
+
+        <form
+          [formGroup]="contactForm"
+          (ngSubmit)="onSubmit()"
+          class="form"
+        >
+
+          <!-- NAME -->
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input
+              id="name"
+              type="text"
+              formControlName="name"
+              placeholder="Your name"
+              class="form-control"
+              [class.is-invalid]="isFieldInvalid('name')"
+            />
+            <small class="error-message" *ngIf="isFieldInvalid('name')">
+              {{ getErrorMessage('name') }}
+            </small>
+          </div>
+
+          <!-- EMAIL -->
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="your.email@example.com"
+              class="form-control"
+              [class.is-invalid]="isFieldInvalid('email')"
+            />
+            <small class="error-message" *ngIf="isFieldInvalid('email')">
+              {{ getErrorMessage('email') }}
+            </small>
+          </div>
+
+          <!-- PHONE -->
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input
+              id="phone"
+              type="tel"
+              formControlName="phone"
+              placeholder="Optional: +91 95998 62332"
+              class="form-control"
+            />
+          </div>
+
+          <!-- SERVICE -->
+          <div class="form-group">
+            <label for="service">Interested In</label>
+            <select
+              id="service"
+              formControlName="service"
+              class="form-control"
+              [class.is-invalid]="isFieldInvalid('service')"
+            >
+              <option
+                *ngFor="let option of serviceOptions"
+                [value]="option.value"
+              >
+                {{ option.label }}
+              </option>
+            </select>
+            <small class="error-message" *ngIf="isFieldInvalid('service')">
+              {{ getErrorMessage('service') }}
+            </small>
+          </div>
+
+          <!-- MESSAGE -->
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              rows="6"
+              formControlName="message"
+              placeholder="Tell us about your goals, timeline, and vision…"
+              class="form-control"
+              [class.is-invalid]="isFieldInvalid('message')"
+            ></textarea>
+            <small class="error-message" *ngIf="isFieldInvalid('message')">
+              {{ getErrorMessage('message') }}
+            </small>
+          </div>
+
+          <!-- SUBMIT -->
+          <button
+            type="submit"
+            class="cta-button btn-submit"
+            [disabled]="isSubmitting()"
+          >
+            <span *ngIf="!isSubmitting()">Send Message</span>
+            <span *ngIf="isSubmitting()">
+              <i class="fas fa-spinner fa-spin"></i> Sending…
+            </span>
+          </button>
+
+        </form>
+      </section>
+
+      <!-- INFO -->
+      <aside class="contact-card contact-info-container">
+        <h2>Contact Details</h2>
+
+        <div class="contact-meta">
+          <div class="meta-item" *ngFor="let contact of contactDetails">
+            <strong>{{ contact.label }}</strong>
+            <span *ngIf="contact.href">
+              <a [href]="contact.href">{{ contact.value }}</a>
+            </span>
+            <span *ngIf="!contact.href">{{ contact.value }}</span>
+          </div>
+        </div>
+
+        <h3>Visit Us</h3>
+        <div class="contact-map">
+          <i class="fas fa-map-marker-alt"></i>
+          <p>Map integration coming soon</p>
+        </div>
+
+        <h3>Follow Us</h3>
+        <div class="social-links">
+          <a [href]="socialLinks.facebook" target="_blank"><i class="fab fa-facebook-f"></i> Facebook</a>
+          <a [href]="socialLinks.instagram" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+          <a [href]="socialLinks.linkedin" target="_blank"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+        </div>
+
+        <div class="website-info">
+          Website:
+          <a [href]="websiteUrl" target="_blank">
+            {{ websiteUrl.replace('https://', '') }}
+          </a>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+</main>

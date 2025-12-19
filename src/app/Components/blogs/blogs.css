@@ -1,0 +1,88 @@
+/* ============================================
+   BLOGS – WARM PR STRATEGY THEME
+   ============================================ */
+
+:host {
+  display: block;
+  background: radial-gradient(
+    circle at top,
+    rgba(255, 193, 120, 0.05),
+    rgba(0, 0, 0, 0.9) 60%
+  );
+  color: #eaeef5;
+}
+
+/* Images */
+article img {
+  width: 100%;
+  display: block;
+}
+
+/* Glass Card – Optimized */
+.glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid rgba(255, 193, 120, 0.14);
+  border-radius: 14px;
+  padding: 24px;
+
+  display: flex;
+  flex-direction: column;
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.blog-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 30px rgba(255, 193, 120, 0.15);
+}
+
+/* Read More Button */
+.blog-btn {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f5c77a;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.blog-btn:hover {
+  transform: translateX(4px);
+}
+
+/* CTA BUTTON – SAME AS SITE WIDE */
+.cta-button {
+  background: linear-gradient(135deg, #f5c77a, #e3a94f);
+  color: #1a1a1a;
+  padding: 14px 44px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  display: inline-block;
+
+  box-shadow: 0 0 26px rgba(255, 193, 120, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 38px rgba(255, 193, 120, 0.6);
+}
+
+.cta-button:focus-visible {
+  outline: 2px solid #f5c77a;
+  outline-offset: 4px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

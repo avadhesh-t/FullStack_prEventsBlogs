@@ -1,0 +1,70 @@
+<!-- Blogs – PR Insights & Thought Leadership -->
+
+<main
+  class="min-h-screen py-20 px-6
+         bg-gradient-to-b from-[#0f0f0f] via-[#141414] to-[#1a1a1a]"
+>
+  <section class="max-w-6xl mx-auto">
+
+    <!-- HEADER -->
+    <header class="mb-14 text-center">
+      <h1
+        class="text-3xl md:text-4xl font-extrabold text-[#f8fafc]
+               [text-shadow:0_2px_12px_rgba(255,193,120,0.18)]"
+      >
+        Our Blog
+      </h1>
+
+      <p class="text-slate-300 mt-4 max-w-3xl mx-auto leading-relaxed">
+        Stay updated with the latest trends in Public Relations, Branding,
+        and Event Management. From case studies to expert insights, our blog
+        is designed to inspire and inform growing brands.
+      </p>
+    </header>
+
+    <!-- BLOG GRID -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <article
+        *ngFor="let post of blogPosts"
+        class="glass blog-card"
+      >
+        <img
+          [src]="post.image || 'assets/default-blog.jpg'"
+          [alt]="post.title"
+          class="w-full h-48 object-cover rounded-md mb-4"
+          loading="lazy"
+        />
+
+        <h3 class="text-xl font-semibold text-[#f8fafc] mb-2">
+          {{ post.title }}
+        </h3>
+
+        <p class="text-slate-300 text-sm mb-2 leading-relaxed">
+          <strong class="mr-2">{{ post.author }}</strong>
+          <span class="text-xs text-slate-400">{{ post.date }}</span>
+        </p>
+
+        <p class="text-slate-300 text-sm mb-5 leading-relaxed">
+          {{ (post.content || '').slice(0, 200) }}{{ post.content && post.content.length > 200 ? '...' : '' }}
+        </p>
+
+        <div class="flex items-center justify-between mt-auto">
+          <a [routerLink]="['/blogs', post.id]" class="blog-btn">Read More →</a>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- VIEW ALL -->
+    <div class="mt-14 text-center">
+      <a
+        routerLink="/blogs"
+        class="cta-button"
+      >
+        View All Posts
+      </a>
+    </div>
+
+  </section>
+</main>

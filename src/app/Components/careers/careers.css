@@ -1,0 +1,172 @@
+/* ============================================
+   CAREERS – WARM PR STRATEGY THEME
+   ============================================ */
+
+:host {
+  display: block;
+  background: #0b0b0b;
+  color: #eaeef5;
+  overflow-x: hidden;
+}
+
+/* --------------------------------------------
+   HEADER
+--------------------------------------------- */
+header {
+  background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+  padding: 18px 26px;
+  border-bottom: 1px solid rgba(255, 193, 120, 0.12);
+}
+
+.header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  height: 56px;
+}
+
+.header-nav ul {
+  display: flex;
+  gap: 26px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.header-nav a {
+  color: rgba(234, 238, 245, 0.85);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.header-nav a:hover,
+.header-nav a.active {
+  color: #f5c77a;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+/* --------------------------------------------
+   MOBILE NAV
+--------------------------------------------- */
+@media (max-width: 768px) {
+  .header-nav ul {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    right: 20px;
+    top: 72px;
+    background: #121212;
+    padding: 18px 22px;
+    border-radius: 14px;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.6);
+  }
+
+  .header-nav ul.show {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+/* --------------------------------------------
+   CAREERS HERO
+--------------------------------------------- */
+.careers-section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 110px 20px 90px;
+  text-align: center;
+}
+
+.careers-section h2 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 22px;
+  color: #f8fafc;
+}
+
+.careers-section p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: rgba(234, 238, 245, 0.78);
+  margin-bottom: 26px;
+}
+
+/* --------------------------------------------
+   OPEN ROLES
+--------------------------------------------- */
+.careers-section h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-top: 50px;
+  margin-bottom: 26px;
+  color: #f8fafc;
+}
+
+.roles-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 30px;
+  max-width: 520px;
+}
+
+.roles-list li {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid rgba(255, 193, 120, 0.14);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 14px;
+
+  font-weight: 600;
+  color: #f5c77a;
+
+  transition: transform 0.25s ease;
+}
+
+.roles-list li:hover {
+  transform: translateY(-4px);
+}
+
+/* --------------------------------------------
+   APPLY TEXT
+--------------------------------------------- */
+.apply-text {
+  margin-top: 20px;
+  font-size: 1rem;
+}
+
+.apply-text a {
+  color: #f5c77a;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.apply-text a:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------
+   REDUCED MOTION
+--------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

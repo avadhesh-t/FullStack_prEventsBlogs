@@ -1,0 +1,81 @@
+<!-- Klients – PR Strategy & Partnerships -->
+
+<div class="klients-container">
+
+  <!-- HEADER -->
+  <section class="klients-header">
+    <div class="header-content">
+      <h1>{{ pageTitle }}</h1>
+      <p class="header-intro">{{ pageIntro }}</p>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories-section">
+    <div class="categories-header">
+      <h2>Industries We Serve</h2>
+      <p>Strategic PR and event expertise across diverse sectors</p>
+    </div>
+
+    <div class="categories-grid">
+      <article
+        *ngFor="let category of categories"
+        class="category-card"
+        [attr.data-id]="category.id"
+      >
+        <div class="category-icon">{{ category.icon }}</div>
+        <h3>{{ category.category }}</h3>
+        <p>{{ category.description }}</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section class="clients-section">
+    <div class="clients-header">
+      <h2>Featured Klients</h2>
+      <p>Trusted partnerships that create lasting impact</p>
+    </div>
+
+    <div class="client-grid">
+      <article
+        *ngFor="let client of clients"
+        class="client-box"
+        [attr.data-id]="client.id"
+      >
+        <div class="client-logo-wrapper">
+          <img
+            [src]="client.logo"
+            [alt]="client.name + ' Logo'"
+            class="client-logo"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="client-content">
+          <h4>{{ client.name }}</h4>
+          <span class="industry-badge">{{ client.industry }}</span>
+          <p>{{ client.description }}</p>
+          <a
+            [href]="client.caseStudyLink"
+            class="case-study-link"
+          >
+            View Case Study →
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="klients-cta">
+    <div class="cta-content">
+      <h2>Ready to Partner With Us?</h2>
+      <p>{{ ctaText }}</p>
+      <a routerLink="/contact" class="cta-button">
+        Let’s Collaborate
+      </a>
+    </div>
+  </section>
+
+</div>

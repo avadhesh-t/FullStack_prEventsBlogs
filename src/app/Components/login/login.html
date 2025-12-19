@@ -1,0 +1,22 @@
+<div class="min-h-screen flex items-center justify-center bg-black text-white p-6">
+  <div class="glass p-8 w-full max-w-md">
+    <h1 class="text-2xl font-bold mb-4">Admin Login</h1>
+
+    <form (submit)="$event.preventDefault(); submit()">
+      <label class="block mb-2">Username
+        <input [(ngModel)]="username" name="username" class="form-control mt-1" placeholder="admin" />
+      </label>
+
+      <label class="block mb-2">Password
+        <input [(ngModel)]="password" name="password" type="password" class="form-control mt-1" placeholder="••••••" />
+      </label>
+
+      <div *ngIf="error" class="text-red-400 mb-3">{{ error }}</div>
+
+      <div class="flex gap-2">
+        <button class="cta-button" type="submit">Login</button>
+        <a routerLink="/" class="btn">Back to site</a>
+      </div>
+    </form>
+  </div>
+</div>

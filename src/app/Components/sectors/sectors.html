@@ -1,0 +1,85 @@
+<!-- Sectors – PR & Events Strategy Theme -->
+
+<div class="sectors-container">
+
+  <!-- HEADER -->
+  <section class="sectors-header">
+    <div class="header-content">
+      <h1>{{ pageTitle }}</h1>
+      <p class="header-intro">{{ pageIntro }}</p>
+    </div>
+  </section>
+
+  <!-- SECTORS GRID -->
+  <section class="sectors-section">
+    <div class="sectors-grid">
+
+      <article
+        *ngFor="let sector of sectors"
+        class="sector-card"
+        [attr.data-id]="sector.id"
+      >
+        <!-- Image -->
+        <div class="sector-image-wrapper">
+          <img
+            [src]="sector.image"
+            [alt]="sector.title"
+            class="sector-image"
+            loading="lazy"
+          />
+
+          <div class="sector-emoji-badge">
+            {{ sector.emoji }}
+          </div>
+
+          <div class="image-overlay">
+            <a
+              [routerLink]="sector.inquireLink"
+              class="overlay-button"
+            >
+              Enquire Now
+            </a>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="sector-content">
+          <h3>{{ sector.title }}</h3>
+          <p>{{ sector.description }}</p>
+
+          <div class="sector-actions">
+            <a
+              [routerLink]="sector.inquireLink"
+              class="btn btn-primary"
+            >
+              Enquire
+            </a>
+
+            <a
+              [href]="sector.caseStudyLink"
+              class="btn btn-secondary"
+            >
+              Case Study
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="sectors-cta">
+    <div class="cta-content">
+      <h2>Ready to Transform Your Brand?</h2>
+      <p>
+        Let’s craft a tailored PR and event strategy that elevates
+        your industry presence.
+      </p>
+      <a routerLink="/contact" class="btn btn-large cta-button">
+        Get in Touch
+      </a>
+    </div>
+  </section>
+
+</div>

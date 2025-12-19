@@ -1,0 +1,65 @@
+/* ABOUT SECTION – Warm PR Agency Theme */
+
+:host {
+  display: block;
+  background: radial-gradient(
+    circle at top,
+    rgba(255, 193, 120, 0.06),
+    rgba(0, 0, 0, 0.88) 60%
+  );
+  color: #eaeef5;
+}
+
+/* Glassmorphism */
+.glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid rgba(255, 193, 120, 0.12);
+  border-radius: 0.75rem;
+
+  /* PERFORMANCE FIX */
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  /* GPU HINT */
+  will-change: transform;
+}
+
+/* Primary CTA Button */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.4rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #1a1a1a;
+  background: linear-gradient(
+    135deg,
+    #f5c77a,
+    #e3a94f
+  );
+  box-shadow: 0 0 18px rgba(255, 193, 120, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 26px rgba(255, 193, 120, 0.5);
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+  letter-spacing: -0.01em;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

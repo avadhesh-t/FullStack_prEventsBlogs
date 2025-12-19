@@ -1,0 +1,174 @@
+/* ============================================
+   WHY US – WARM PR STRATEGY THEME
+   ============================================ */
+
+:host {
+  display: block;
+  background: radial-gradient(
+    circle at top,
+    rgba(255, 193, 120, 0.05),
+    rgba(0, 0, 0, 0.9) 60%
+  );
+  color: #eaeef5;
+}
+
+/* LAYOUT */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 70px 20px;
+}
+
+/* HERO */
+.whyus-hero {
+  text-align: center;
+  margin-bottom: 90px;
+}
+
+.whyus-hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.intro-text {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: rgba(234, 238, 245, 0.75);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* GRID */
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+  margin-bottom: 90px;
+}
+
+/* CARD */
+.reason-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid rgba(255, 193, 120, 0.14);
+  border-radius: 14px;
+  padding: 36px 28px;
+  text-align: center;
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.reason-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 30px rgba(255, 193, 120, 0.15);
+}
+
+/* ICON */
+.reason-icon {
+  font-size: 44px;
+  color: #f5c77a;
+  margin-bottom: 18px;
+}
+
+.reason-icon i {
+  transition: transform 0.25s ease;
+}
+
+.reason-card:hover .reason-icon i {
+  transform: scale(1.15) rotate(-5deg);
+}
+
+/* TEXT */
+.reason-card h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 14px;
+}
+
+.reason-card p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(234, 238, 245, 0.75);
+}
+
+/* CTA */
+.whyus-cta {
+  text-align: center;
+  padding: 70px 30px;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    #0f0f0f,
+    #1a1a1a
+  );
+}
+
+.whyus-cta h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-bottom: 18px;
+}
+
+.whyus-cta p {
+  max-width: 640px;
+  margin: 0 auto 32px;
+  color: rgba(234, 238, 245, 0.75);
+  line-height: 1.8;
+}
+
+/* CTA BUTTON – SAME AS ENQUIRE / GET IN TOUCH */
+.cta-button {
+  background: linear-gradient(135deg, #f5c77a, #e3a94f);
+  color: #1a1a1a;
+  padding: 14px 44px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  display: inline-block;
+
+  box-shadow: 0 0 26px rgba(255, 193, 120, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 38px rgba(255, 193, 120, 0.6);
+}
+
+.cta-button:focus-visible {
+  outline: 2px solid #f5c77a;
+  outline-offset: 4px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .whyus-hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .whyus-cta h2 {
+    font-size: 1.9rem;
+  }
+}
+
+/* ACCESSIBILITY */
+.reason-card:focus-within {
+  outline: 2px solid #f5c77a;
+  outline-offset: 3px;
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

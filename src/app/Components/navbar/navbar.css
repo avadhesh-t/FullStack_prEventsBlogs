@@ -1,0 +1,16 @@
+/* Tailwind-friendly navbar overrides */
+nav.glass { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border: 1px solid rgba(255,255,255,0.06); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: 0; box-shadow: 0 6px 20px rgba(2,6,23,0.6); }
+
+.logo { font-weight: 700; font-size: 1.125rem; background: linear-gradient(90deg,var(--primary),var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+.hamburger-line { display: block; height: 2px; background: #fff; border-radius: 2px; transition: transform .25s ease, opacity .2s ease; }
+
+button.open .hamburger-line:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+button.open .hamburger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+button.open .hamburger-line:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* Mobile menu transition helper (uses inline max-height) */
+
+a:focus { outline: 2px solid rgba(0,212,255,0.12); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { .hamburger-line { transition: none; } }

@@ -1,0 +1,76 @@
+<!-- Sarvices Page – PR & Strategy Theme -->
+
+<main
+  class="sarvices-main min-h-screen
+         bg-gradient-to-b from-[#0f0f0f] via-[#141414] to-[#1a1a1a]"
+>
+  <section id="sarvices" class="max-w-7xl mx-auto px-6 py-16">
+
+    <!-- HERO -->
+    <header class="sarvices-hero text-center mb-20">
+      <h1
+        class="text-4xl md:text-5xl font-extrabold mb-6
+               text-[#f8fafc]
+               [text-shadow:0_2px_10px_rgba(255,193,120,0.18)]"
+      >
+        {{ pageTitle }}
+      </h1>
+
+      <p
+        class="intro-text max-w-3xl mx-auto text-lg text-slate-300"
+      >
+        {{ pageIntro }}
+      </p>
+    </header>
+
+    <!-- SARVICES GRID -->
+    <section class="sarvices-grid">
+      <article
+        *ngFor="let service of services"
+        class="sarvice-card"
+      >
+        <!-- Image -->
+        <div class="sarvice-image">
+          <img
+            [src]="service.image"
+            [alt]="service.title"
+            loading="lazy"
+          />
+
+          <div class="sarvice-overlay">
+            <i class="fas" [ngClass]="service.icon"></i>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="sarvice-content">
+          <h3>{{ service.title }}</h3>
+
+          <p class="sarvice-description">
+            {{ service.description }}
+          </p>
+
+          <ul class="sarvice-features">
+            <li *ngFor="let feature of service.features">
+              <i class="fas fa-check-circle"></i>
+              <span>{{ feature }}</span>
+            </li>
+          </ul>
+
+          <a
+            [routerLink]="service.buttonLink"
+            class="btn-primary"
+          >
+            {{ service.buttonText }}
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- CTA -->
+    <section class="sarvices-cta mt-20 text-center">
+      <p>{{ consultationText }}</p>
+    </section>
+
+  </section>
+</main>

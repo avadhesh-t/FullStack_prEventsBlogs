@@ -1,0 +1,170 @@
+<!-- About Us Page – PR Agency Theme (Warm • Strategic • Premium) -->
+
+<a
+  class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4
+         focus:bg-[#1a1a1a] focus:text-[#f5c77a]
+         focus:px-3 focus:py-2 rounded-md"
+  href="#about"
+>
+  Skip to content
+</a>
+
+<main
+  id="about-main"
+  role="main"
+  aria-labelledby="about-heading"
+  class="min-h-screen py-14 px-6
+         bg-gradient-to-b from-[#0f0f0f] via-[#141414] to-[#1a1a1a]"
+>
+  <section id="about" class="max-w-6xl mx-auto space-y-12">
+
+    <!-- HERO -->
+    <section class="glass p-8 md:p-12 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h1
+          id="about-heading"
+          class="text-3xl md:text-4xl font-extrabold leading-tight mb-4
+                 text-[#f8fafc]
+                 drop-shadow-[0_0_18px_rgba(255,193,120,0.18)]"
+        >
+          {{ companyInfo.heroHeading }}
+        </h1>
+
+        <p class="text-lg text-slate-300 mb-6">
+          {{ companyInfo.heroDescription }}
+        </p>
+
+        <div class="flex gap-4">
+          <a
+            routerLink="/contact"
+            class="btn-primary"
+            aria-label="Work with us"
+          >
+            Work With Us
+          </a>
+
+          <a
+            routerLink="/careers"
+            class="inline-flex items-center px-4 py-2 rounded-md text-sm
+                   text-[#f5e6c8] border border-[#f5c77a]/30
+                   hover:bg-[#f5c77a]/10 hover:border-[#f5c77a]/50
+                   transition"
+            aria-label="Careers"
+          >
+            Careers
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <img
+          src="https://akpsi.org/wp-content/uploads/2021/12/Brainstorming-Image_Adobe-Stock-scaled.jpeg"
+          alt="Team brainstorming and event planning"
+          class="w-full h-full max-h-[340px] object-cover rounded-lg shadow-xl"
+          loading="lazy"
+        />
+      </div>
+    </section>
+
+    <!-- STORY & VALUES -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <article class="md:col-span-2 glass p-6">
+        <h2 class="text-2xl font-semibold mb-4 text-white">
+          {{ companyInfo.storyTitle }}
+        </h2>
+        <p class="mb-3 text-slate-300">
+          {{ companyInfo.storyPart1 }}
+        </p>
+        <p class="text-slate-300">
+          {{ companyInfo.storyPart2 }}
+        </p>
+      </article>
+
+      <aside
+        class="glass p-6"
+        role="complementary"
+        aria-labelledby="values-heading"
+      >
+        <h2 id="values-heading" class="text-xl font-semibold mb-4 text-white">
+          Our Values
+        </h2>
+
+        <ul class="space-y-3">
+          <li
+            *ngFor="let value of coreValues"
+            class="text-slate-300"
+          >
+            <strong class="text-[#f5c77a]">{{ value.title }}</strong>
+            — {{ value.description }}
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- TEAM -->
+    <section aria-labelledby="team-heading">
+      <h2 id="team-heading" class="text-2xl font-semibold text-white mb-2">
+        Meet Our Team
+      </h2>
+
+      <p class="text-sm text-slate-400 mb-6">
+        A multidisciplinary team of strategists, creatives, and operations experts.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+        <article
+          *ngFor="let member of teamMembers"
+          tabindex="0"
+          class="glass p-5 text-center
+                 hover:-translate-y-1
+                 hover:shadow-[0_0_28px_rgba(255,193,120,0.12)]
+                 focus:outline-none focus:ring-2 focus:ring-[#f5c77a]
+                 transition"
+        >
+          <img
+            [src]="member.image"
+            [alt]="member.name"
+            class="w-28 h-28 mx-auto rounded-full object-cover mb-3 shadow-md"
+            loading="lazy"
+          />
+
+          <h4 class="font-semibold text-white">
+            {{ member.name }}
+          </h4>
+
+          <p class="text-sm text-slate-400">
+            {{ member.position }}
+          </p>
+
+          <p class="text-xs text-slate-400 mt-2">
+            {{ member.description }}
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section
+      class="glass p-8 text-center
+             shadow-[0_0_40px_rgba(255,193,120,0.08)]"
+      aria-labelledby="cta-heading"
+    >
+      <h3 id="cta-heading" class="text-xl font-semibold text-white mb-2">
+        {{ companyInfo.ctaHeading }}
+      </h3>
+
+      <p class="text-slate-300 mb-4">
+        {{ companyInfo.ctaDescription }}
+      </p>
+
+      <a
+        routerLink="/contact"
+        class="btn-primary"
+        aria-label="Get in Touch"
+      >
+        Get in Touch
+      </a>
+    </section>
+
+  </section>
+</main>

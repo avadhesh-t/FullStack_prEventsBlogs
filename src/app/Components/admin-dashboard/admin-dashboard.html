@@ -1,0 +1,128 @@
+<!-- Admin Dashboard – Warm PR Theme -->
+<br>
+<br>
+<br>
+<br>
+<div
+  class="min-h-screen p-8
+         bg-gradient-to-b from-[#0f0f0f] via-[#141414] to-[#1a1a1a]
+         text-white"
+>
+
+  <!-- HEADER -->
+  <div class="flex justify-between items-center mb-10">
+    <h1
+      class="text-2xl font-extrabold
+             [text-shadow:0_2px_10px_rgba(255,193,120,0.18)]"
+    >
+      Admin Dashboard
+    </h1>
+
+    <button class="cta-button" (click)="logout()">
+      Logout
+    </button>
+  </div>
+
+  <!-- ADD BLOG -->
+  <section class="glass p-6 mb-12">
+    <h2 class="text-lg font-semibold mb-5 text-[#f5c77a]">
+      Add New Blog
+    </h2>
+
+    <input
+      placeholder="Title"
+      [(ngModel)]="title"
+      class="form-control mb-3"
+    />
+
+    <textarea
+      placeholder="Content"
+      [(ngModel)]="content"
+      class="form-control mb-3"
+    ></textarea>
+
+    <input
+      placeholder="Category"
+      [(ngModel)]="category"
+      class="form-control mb-5"
+    />
+
+    <button class="cta-button" (click)="addBlog()">
+      Add Blog
+    </button>
+  </section>
+
+  <!-- BLOG LIST -->
+  <section class="grid gap-6">
+    <article *ngFor="let blog of blogs" class="glass p-6">
+
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 class="text-lg font-bold text-[#f8fafc]">
+            {{ blog.title }}
+          </h3>
+
+          <p class="text-sm text-slate-300">
+            {{ blog.author }} · {{ blog.date }} · {{ blog.category }}
+          </p>
+        </div>
+
+        <div class="space-x-3">
+          <button
+            class="text-sm text-amber-300 hover:underline"
+            (click)="startEdit(blog)"
+          >
+            Edit
+          </button>
+
+          <button
+            class="text-sm text-red-400 hover:underline"
+            (click)="deleteBlog(blog.id)"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+
+      <p class="mt-4 text-slate-200 leading-relaxed">
+        {{ blog.content }}
+      </p>
+
+      <!-- EDIT MODE -->
+      <div
+        *ngIf="editingId === blog.id"
+        class="mt-6 bg-black/40 p-5 rounded-lg border border-white/10"
+      >
+        <input
+          placeholder="Title"
+          [(ngModel)]="editTitle"
+          class="form-control mb-3"
+        />
+
+        <textarea
+          placeholder="Content"
+          [(ngModel)]="editContent"
+          class="form-control mb-3"
+        ></textarea>
+
+        <input
+          placeholder="Category"
+          [(ngModel)]="editCategory"
+          class="form-control mb-4"
+        />
+
+        <div class="flex gap-3">
+          <button class="cta-button" (click)="saveEdit()">
+            Save
+          </button>
+
+          <button class="btn-secondary" (click)="cancelEdit()">
+            Cancel
+          </button>
+        </div>
+      </div>
+
+    </article>
+  </section>
+
+</div>

@@ -1,0 +1,258 @@
+/* ============================================
+   KLIENTS – WARM PR STRATEGY THEME
+   ============================================ */
+
+:host {
+  display: block;
+  background: radial-gradient(
+    circle at top,
+    rgba(255, 193, 120, 0.06),
+    rgba(0, 0, 0, 0.9) 60%
+  );
+  color: #eaeef5;
+}
+
+/* HEADER */
+.klients-header {
+  padding: 90px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+}
+
+.header-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.klients-header h1 {
+  font-size: 3.2rem;
+  font-weight: 800;
+  margin-bottom: 18px;
+  color: #f8fafc;
+  text-shadow: 0 2px 14px rgba(255, 193, 120, 0.2);
+}
+
+.header-intro {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: rgba(234, 238, 245, 0.75);
+}
+
+/* CATEGORIES */
+.categories-section {
+  padding: 80px 20px;
+}
+
+.categories-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.categories-header h2 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-bottom: 14px;
+}
+
+.categories-header p {
+  color: rgba(234, 238, 245, 0.7);
+}
+
+.categories-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+}
+
+.category-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid rgba(255, 193, 120, 0.14);
+  border-radius: 14px;
+  padding: 36px 28px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 30px rgba(255, 193, 120, 0.15);
+}
+
+.category-icon {
+  font-size: 3rem;
+  margin-bottom: 18px;
+  color: #f5c77a;
+}
+
+.category-card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 12px;
+}
+
+.category-card p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(234, 238, 245, 0.75);
+}
+
+/* CLIENTS */
+.clients-section {
+  padding: 80px 20px;
+}
+
+.clients-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.clients-header h2 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-bottom: 14px;
+}
+
+.clients-header p {
+  color: rgba(234, 238, 245, 0.7);
+}
+
+.client-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 36px;
+}
+
+.client-box {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid rgba(255, 193, 120, 0.14);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.client-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 32px rgba(255, 193, 120, 0.15);
+}
+
+.client-logo-wrapper {
+  padding: 30px;
+  background: rgba(15, 15, 15, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.client-logo {
+  max-height: 70px;
+  object-fit: contain;
+}
+
+.client-content {
+  padding: 26px;
+}
+
+.client-content h4 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 10px;
+}
+
+.industry-badge {
+  display: inline-block;
+  background: rgba(255, 193, 120, 0.15);
+  color: #f5c77a;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.client-content p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(234, 238, 245, 0.75);
+  margin-bottom: 14px;
+}
+
+.case-study-link {
+  color: #f5c77a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.case-study-link:hover {
+  text-decoration: underline;
+}
+
+/* CTA */
+.klients-cta {
+  padding: 90px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+}
+
+.cta-content {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.klients-cta h2 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-bottom: 18px;
+}
+
+.klients-cta p {
+  color: rgba(234, 238, 245, 0.75);
+  margin-bottom: 32px;
+}
+
+/* CTA BUTTON – SAME AS ENQUIRE / WHY US */
+.cta-button {
+  background: linear-gradient(135deg, #f5c77a, #e3a94f);
+  color: #1a1a1a;
+  padding: 14px 44px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  box-shadow: 0 0 26px rgba(255, 193, 120, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 38px rgba(255, 193, 120, 0.6);
+}
+
+.cta-button:focus-visible {
+  outline: 2px solid #f5c77a;
+  outline-offset: 4px;
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

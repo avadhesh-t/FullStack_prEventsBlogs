@@ -1,0 +1,51 @@
+<!-- Why Us – PR Strategy Theme -->
+
+<main
+  class="whyus-main
+         bg-gradient-to-b from-[#0f0f0f] via-[#141414] to-[#1a1a1a]"
+>
+  <section id="whyus" class="container">
+
+    <!-- HERO -->
+    <header class="whyus-hero">
+      <h1
+        class="text-[#f8fafc]
+               [text-shadow:0_2px_12px_rgba(255,193,120,0.18)]"
+      >
+        {{ pageTitle }}
+      </h1>
+      <p class="intro-text">
+        {{ pageIntro }}
+      </p>
+    </header>
+
+    <!-- REASONS -->
+    <section class="reasons-grid">
+      <article
+        class="reason-card"
+        *ngFor="let reason of reasons"
+        tabindex="0"
+      >
+        <div class="reason-icon">
+          <i class="fas" [ngClass]="reason.icon"></i>
+        </div>
+        <h3>{{ reason.title }}</h3>
+        <p>{{ reason.description }}</p>
+      </article>
+    </section>
+
+    <!-- CTA -->
+    <section class="whyus-cta">
+      <h2>{{ ctaHeading }}</h2>
+      <p>{{ ctaDescription }}</p>
+
+      <a
+        [routerLink]="ctaButtonLink"
+        class="cta-button"
+      >
+        {{ ctaButtonText }}
+      </a>
+    </section>
+
+  </section>
+</main>
